@@ -1,2 +1,12 @@
+# Dependencies
 node_modules/
+
+# Claude Code
+.claude/
+CLAUDE.md
+
+# Local secrets, editor and OS files
+.env*
+.vscode/
+*.log
 .DS_Store
