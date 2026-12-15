@@ -8,6 +8,7 @@ CLAUDE.md
 # Local secrets, editor and OS files
 .env*
 .vscode/
+graphify-out/
 *.log
 .DS_Store
 portfolio-website.code-workspace
