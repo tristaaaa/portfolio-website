@@ -134,10 +134,16 @@ body {
     background-image: var(--svg_topologic);
     opacity: 0.15;
 }
+@property --glow-scale {
+    syntax: "<number>";
+    inherits: false;
+    initial-value: 1;
+}
 .hero::after {
+    /*--glow-scale grows each splotch in place; the fallback keeps the static glow*/
     background:
-        radial-gradient(45% 55% at 85% 5%, rgba(206, 15, 221, 0.35), transparent),
-        radial-gradient(50% 55% at 80% 100%, rgba(40, 175, 168, 0.35), transparent);
+        radial-gradient(calc(45% * var(--glow-scale, 1)) calc(55% * var(--glow-scale, 1)) at 85% 5%, rgba(206, 15, 221, 0.35), transparent),
+        radial-gradient(calc(50% * var(--glow-scale, 1)) calc(55% * var(--glow-scale, 1)) at 80% 100%, rgba(40, 175, 168, 0.35), transparent);
 }
 .hero h1 {
     font-size: clamp(1.6rem, 8vw, 3.5rem); /*sized so each headline line stays on one line*/
@@ -169,9 +175,10 @@ body {
     }
     .hero-shot {
         position: absolute;
-        width: min(55vw, 880px);
-        right: -6vw;
-        bottom: -12%;
+        box-sizing: content-box;
+        width: min(50%, 1600px);
+        right: -2vw;
+        bottom: -6%;
         margin: 0;
         transform: rotate(-5deg);
     }
@@ -182,6 +189,11 @@ body {
         background: linear-gradient(90deg, rgba(22, 22, 22, 0.9), rgba(22, 22, 22, 0.6) 50%, transparent);
     }
 }
+.hero-pause {
+    z-index: 2;
+    min-height: 44px;
+    display: none; /*only shown when the glow animates, see below*/
+}
 @media (prefers-reduced-motion: no-preference) {
     .hero-shot {
         animation: hero-shot-in 0.8s ease-out 2.4s both;
@@ -189,6 +201,26 @@ body {
     @keyframes hero-shot-in {
         from { opacity: 0; translate: 6vw 6vh; }
         to { opacity: 1; translate: 0 0; }
+    }
+    .hero::after {
+        animation: hero-glow-beat 4s ease-in-out 2.4s infinite both; /*starts after the splash; loops, so #glow-toggle can pause it*/
+    }
+    .hero.glow-paused::after {
+        animation-play-state: paused;
+    }
+    .hero-pause {
+        display: inline-block;
+    }
+    @keyframes hero-glow-beat {
+        0% { --glow-scale: 0.6; }
+        12% { --glow-scale: 0.82; }
+        20% { --glow-scale: 0.74; }
+        28% { --glow-scale: 0.88; }
+        50% { --glow-scale: 0.82; }
+        62% { --glow-scale: 1; }
+        70% { --glow-scale: 0.93; }
+        78%, 88% { --glow-scale: 1; }
+        100% { --glow-scale: 0.6; } /*eases back down so the next loop starts without a jump*/
     }
 }
 
