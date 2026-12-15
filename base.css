@@ -26,6 +26,13 @@ h1 {
     position: fixed;
     animation: splash-bg 0.5s ease-in-out 2.3s 1 forwards;
 }
+.splash-bg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: var(--svg_topologic);
+    opacity: 0.05;
+}
 
 .logo {
     position: fixed;
@@ -104,12 +111,85 @@ nav ul li {
     }
 }
 
-/*Footer Nav*/
-footer nav li.nav-item a.active {
-    color: var(--bs-navbar-active-color) !important;
+/*Hero*/
+:root {
+    --nav-h: 91px;
 }
-footer nav li.nav-item a:hover {
-    color: var(--bs-navbar-hover-color) !important;
+body {
+    padding-top: var(--nav-h);
+}
+.hero {
+    isolation: isolate; /*keeps the hero's z-indexes under the fixed navbar*/
+    min-height: calc(100vh - var(--nav-h));
+    min-height: calc(100svh - var(--nav-h)); /*svh: no jump when mobile toolbars show or hide*/
+    background-color: #161616;
+}
+.hero::before, .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+.hero::before {
+    background-image: var(--svg_topologic);
+    opacity: 0.15;
+}
+.hero::after {
+    background:
+        radial-gradient(45% 55% at 85% 5%, rgba(206, 15, 221, 0.35), transparent),
+        radial-gradient(50% 55% at 80% 100%, rgba(40, 175, 168, 0.35), transparent);
+}
+.hero h1 {
+    font-size: clamp(1.6rem, 8vw, 3.5rem); /*sized so each headline line stays on one line*/
+}
+.hero-copy {
+    z-index: 2;
+}
+.hero-shot {
+    position: relative;
+    z-index: 1;
+    width: 105%;
+    flex: 1 1 0; /*takes only the space left under the navbar, so the hero is as tall as the screen*/
+    max-height: calc(105vw / 1.6); /*16:10*/
+    margin: 1rem -10% -4rem auto;
+    transform: rotate(-4deg);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 1rem;
+    overflow: hidden;
+    background: #222;
+    box-shadow: 0 2rem 4rem rgba(0, 0, 0, 0.6);
+}
+@media (min-width: 992px) {
+    .hero h1 {
+        font-size: clamp(2rem, 3.6vw, 3.5rem);
+    }
+    .hero-copy {
+        max-width: 50%;
+        margin-left: 0;
+    }
+    .hero-shot {
+        position: absolute;
+        width: min(55vw, 880px);
+        right: -6vw;
+        bottom: -12%;
+        margin: 0;
+        transform: rotate(-5deg);
+    }
+    .hero-shot::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, rgba(22, 22, 22, 0.9), rgba(22, 22, 22, 0.6) 50%, transparent);
+    }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .hero-shot {
+        animation: hero-shot-in 0.8s ease-out 2.4s both;
+    }
+    @keyframes hero-shot-in {
+        from { opacity: 0; translate: 6vw 6vh; }
+        to { opacity: 1; translate: 0 0; }
+    }
 }
 
 /*Footer*/
@@ -126,4 +206,11 @@ footer p.text-body-secondary {
 }
 #gradient {
     background-image: linear-gradient(0deg, rgba(233,233,233,1) 0, rgba(255,255,255,1) 100%);
+}
+
+footer nav li.nav-item a.active {
+    color: var(--bs-navbar-active-color) !important;
+}
+footer nav li.nav-item a:hover {
+    color: var(--bs-navbar-hover-color) !important;
 }

@@ -9,3 +9,6 @@ setInterval(() => {
         document.title = "TJDH's Portfolio | " + activeLink.textContent;
     }
 }, 1000);
+// Keep --nav-h at the closed navbar height (brand + py-3 32px + 1px border), so opening the mobile menu doesn't resize the hero
+const brand = document.querySelector('nav.navbar .navbar-brand');
+new ResizeObserver(() => document.documentElement.style.setProperty('--nav-h', `${brand.offsetHeight + 33}px`)).observe(brand);
