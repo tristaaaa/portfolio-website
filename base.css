@@ -186,7 +186,8 @@ body {
         content: "";
         position: absolute;
         inset: 0;
-        background: linear-gradient(90deg, rgba(22, 22, 22, 0.9), rgba(22, 22, 22, 0.6) 50%, transparent);
+        pointer-events: none;
+        background: radial-gradient(circle at 100% 100%, rgba(22, 22, 22, 0.85), rgba(22, 22, 22, 0.4) 18%, transparent 40%);
     }
 }
 .hero-pause {

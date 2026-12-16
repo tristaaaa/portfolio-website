@@ -20,4 +20,4 @@ glowToggle.addEventListener('click', () => {
     const paused = document.getElementById('hero')!.classList.toggle('glow-paused');
     glowToggle.querySelector('i')!.className = paused ? 'bi bi-play-fill' : 'bi bi-pause-fill';
     glowToggle.querySelector('span')!.textContent = paused ? 'Play animation' : 'Pause animation';
-});
+    });
