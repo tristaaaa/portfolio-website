@@ -36,22 +36,28 @@
         <main class="w-100 m-0 p-0" data-bs-spy="scroll" data-bs-target="#mainNavbar" data-bs-smooth-scroll="true">
 
             <!--section #hero start-->
-            <section id="hero" class="hero position-relative overflow-hidden d-flex flex-column text-white">
+            <section id="hero" class="hero position-relative overflow-hidden text-white">
+                <!--Screen-sized part of the hero; the fade below it is the section's padding-->
+                <div class="hero-main position-relative d-flex flex-column">
 
-                <div class="hero-copy container-fluid my-auto px-3 px-md-5 py-4 py-lg-5 position-relative">
-                    <h1 class="display-4 mb-4 text-center text-lg-start">I build<br>passion projects.</h1>
-                    <div class="text-center text-lg-start">
-                        <a href="https://github.com/tristaaaa" target="_blank" rel="noopener" class="btn btn-lg btn-outline-light px-4">GitHub profile</a>
+                    <div class="hero-copy container-fluid mt-auto mb-lg-auto px-3 px-md-5 py-4 py-lg-5 position-relative">
+                        <h1 class="display-4 mb-4 text-center text-lg-start">I build<br>passion projects.</h1>
+                        <div class="text-center text-lg-start">
+                            <a href="https://github.com/tristaaaa" target="_blank" rel="noopener" class="btn btn-lg btn-outline-light px-4">GitHub profile</a>
+                        </div>
                     </div>
+
+                    <!--Keeps the shot under the copy in the stacked layout (mt-5 gap); on desktop the shot is absolute-->
+                    <div class="hero-shot-wrap mt-5 mt-lg-0 mb-auto mb-lg-0">
+                        <figure class="hero-shot">
+                            <img src="img/hero/pcapng_viewer_wireframe.webp" width="1600" height="900" fetchpriority="high" decoding="async" alt="Wireframe of a PCAPNG capture in my packet capture viewer, with a QUIC packet selected." class="d-block w-100 h-auto">
+                        </figure>
+                    </div>
+
+                    <!-- Hero animation loop toggle -->
+                    <button type="button" id="glow-toggle" class="hero-pause btn btn-dark border-light position-absolute start-0 m-3 ms-md-5"><i class="bi bi-pause-fill" aria-hidden="true"></i> <span>Pause animation</span></button>
+
                 </div>
-
-                <figure class="hero-shot">
-                    <img src="img/hero/pcapng_viewer_wireframe.webp" width="1600" height="1000" fetchpriority="high" decoding="async" alt="Wireframe of a PCAPNG capture in my packet capture viewer, with a QUIC packet selected." class="d-block w-100 h-auto">
-                </figure>
-
-                <!-- Hero animation loop toggle -->
-                <button type="button" id="glow-toggle" class="hero-pause btn btn-dark border-light position-absolute bottom-0 start-0 m-3 ms-md-5"><i class="bi bi-pause-fill" aria-hidden="true"></i> <span>Pause animation</span></button>
-
             </section>
             <!--section #hero end-->
 
